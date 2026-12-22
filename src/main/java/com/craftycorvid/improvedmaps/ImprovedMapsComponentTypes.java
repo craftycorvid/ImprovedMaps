@@ -5,6 +5,7 @@ import eu.pb4.polymer.common.api.PolymerCommonUtils;
 import eu.pb4.polymer.core.api.other.PolymerComponent;
 import eu.pb4.polymer.core.api.utils.PolymerSyncedObject;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -28,10 +29,16 @@ public class ImprovedMapsComponentTypes {
         public static final DataComponentType<Boolean> ATLAS_INITIALIZED = new DataComponentType.Builder<Boolean>()
                         .persistent(Codec.BOOL).networkSynchronized(ByteBufCodecs.BOOL).build();
 
+        // Centre of the map region the atlas must not map again until its holder has left it, see
+        // ImprovedMapsLifecycleEvents.pauseMapCreation. Absent when nothing is paused.
+        public static final DataComponentType<BlockPos> ATLAS_PAUSED_REGION = new DataComponentType.Builder<BlockPos>()
+                        .persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC).build();
+
         public static final Identifier ATLAS_EMPTY_MAP_DATA = id("atlas_empty_map_count");
         public static final Identifier ATLAS_SCALE_DATA = id("atlas_scale");
         public static final Identifier ATLAS_DIMENSION_DATA = id("atlas_dimension");
         public static final Identifier ATLAS_INITIALIZED_DATA = id("atlas_initialized");
+        public static final Identifier ATLAS_PAUSED_REGION_DATA = id("atlas_paused_region");
 
         // Polymer strips every component passed to registerDataComponent out of the outgoing
         // DataComponentPatch (PolymerComponent.canSync), so a client only ever sees the item
@@ -75,10 +82,12 @@ public class ImprovedMapsComponentTypes {
                 Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ATLAS_SCALE_DATA, ATLAS_SCALE);
                 Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ATLAS_DIMENSION_DATA, ATLAS_DIMENSION);
                 Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ATLAS_INITIALIZED_DATA, ATLAS_INITIALIZED);
+                Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ATLAS_PAUSED_REGION_DATA, ATLAS_PAUSED_REGION);
                 PolymerComponent.registerDataComponent(ATLAS_EMPTY_MAP_COUNT);
                 PolymerComponent.registerDataComponent(ATLAS_SCALE);
                 PolymerComponent.registerDataComponent(ATLAS_DIMENSION);
                 PolymerComponent.registerDataComponent(ATLAS_INITIALIZED);
+                PolymerComponent.registerDataComponent(ATLAS_PAUSED_REGION);
 
         }
 }
