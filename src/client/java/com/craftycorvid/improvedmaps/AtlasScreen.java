@@ -9,12 +9,12 @@ import java.util.Set;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -175,9 +175,8 @@ public final class AtlasScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY,
-            float partialTick) {
-        super.extractRenderState(g, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        super.extractRenderState(g);
         drawBook(g);
         Minecraft mc = this.minecraft;
         ClientLevel level = mc.level;
@@ -251,7 +250,7 @@ public final class AtlasScreen extends Screen {
         pose.popMatrix();
         g.disableScissor();
 
-        drawCursorPosition(g, mouseX, mouseY, pixelScale, minCol, minRow, scale);
+        drawCursorPosition(g, g.mouseX(), g.mouseY(), pixelScale, minCol, minRow, scale);
     }
 
     // Where in the world the cursor is pointing, on the cover below the page. Only while it is over
@@ -350,7 +349,7 @@ public final class AtlasScreen extends Screen {
 
     private static void slice(GuiGraphicsExtractor g, int u, int v, int regionW, int regionH,
             int x, int y, int w, int h) {
-        g.blit(RenderPipelines.GUI_TEXTURED, MinimapHud.MAP_BACKGROUND, x, y, u, v, w, h, regionW,
+        g.blit(GuiPipeline.TEXTURED, MinimapHud.MAP_BACKGROUND, x, y, u, v, w, h, regionW,
                 regionH, PARCHMENT_TEXTURE, PARCHMENT_TEXTURE);
     }
 

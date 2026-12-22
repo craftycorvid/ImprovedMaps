@@ -150,8 +150,8 @@ public abstract class CartographyTableMixin extends AbstractContainerMenu {
     // target CartographyTableScreenHandler's second slot
     @Mixin(targets = "net/minecraft/world/inventory/CartographyTableMenu$4")
     public static abstract class SecondSlotMixin extends Slot {
-        public SecondSlotMixin(Container inventory, int slot, int x, int y) {
-            super(inventory, slot, x, y);
+        public SecondSlotMixin(Container inventory, int slot, int x, int y, Section section) {
+            super(inventory, slot, x, y, section);
         }
 
         @ModifyReturnValue(method = "mayPlace", at = @At("RETURN"))
@@ -163,8 +163,8 @@ public abstract class CartographyTableMixin extends AbstractContainerMenu {
     // target CartographyTableScreenHandler's result slot
     @Mixin(targets = "net/minecraft/world/inventory/CartographyTableMenu$5")
     public static abstract class ResultSlotMixin extends Slot {
-        public ResultSlotMixin(Container inventory, int slot, int x, int y) {
-            super(inventory, slot, x, y);
+        public ResultSlotMixin(Container inventory, int slot, int x, int y, Section section) {
+            super(inventory, slot, x, y, section);
         }
 
         @Shadow

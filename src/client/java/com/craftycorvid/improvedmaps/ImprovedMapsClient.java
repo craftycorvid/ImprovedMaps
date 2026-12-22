@@ -11,12 +11,15 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientBundleTooltip;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -74,16 +77,25 @@ public class ImprovedMapsClient implements ClientModInitializer {
 
 		// Status effect icons share the minimap's top-right corner: slide them clear.
 		// (Toasts get the same treatment in ToastManagerMixin.)
-		HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> (graphics, delta) -> {
-			int inset = MinimapHud.rightInset();
-			if (inset == 0) {
-				vanilla.extractRenderState(graphics, delta);
-				return;
+		HudElementRegistry.replaceElement(VanillaHudElements.MOB_EFFECTS, vanilla -> new HudElement() {
+			// Another mod may have replaced the element first, and its update would otherwise be lost.
+			@Override
+			public void update(DeltaTracker delta) {
+				vanilla.update(delta);
 			}
-			graphics.pose().pushMatrix();
-			graphics.pose().translate(-inset, 0f);
-			vanilla.extractRenderState(graphics, delta);
-			graphics.pose().popMatrix();
+
+			@Override
+			public void extractRenderState(GuiGraphicsExtractor graphics) {
+				int inset = MinimapHud.rightInset();
+				if (inset == 0) {
+					vanilla.extractRenderState(graphics);
+					return;
+				}
+				graphics.pose().pushMatrix();
+				graphics.pose().translate(-inset, 0f);
+				vanilla.extractRenderState(graphics);
+				graphics.pose().popMatrix();
+			}
 		});
 
 		// Render an atlas's bundle tooltip with a capacity-scaled fullness bar.

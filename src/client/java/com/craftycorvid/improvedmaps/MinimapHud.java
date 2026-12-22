@@ -2,15 +2,14 @@ package com.craftycorvid.improvedmaps;
 
 import java.util.List;
 import org.joml.Matrix3x2fStack;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -37,7 +36,7 @@ public final class MinimapHud {
     private static int trackedSlot = -1;
 
     // HudElement: called every frame during the GUI extract phase.
-    public static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
+    public static void render(GuiGraphicsExtractor g) {
         Minecraft mc = Minecraft.getInstance();
         MapId mapId = activeMapId(mc);
         if (mapId == null)
@@ -67,7 +66,7 @@ public final class MinimapHud {
 
         // Parchment backing: frames the map and fills unexplored (transparent) map
         // pixels.
-        g.blit(RenderPipelines.GUI_TEXTURED, MAP_BACKGROUND, wx, wy, 0f, 0f, widget, widget, widget, widget);
+        g.blit(GuiPipeline.TEXTURED, MAP_BACKGROUND, wx, wy, 0f, 0f, widget, widget, widget, widget);
 
         // map() draws a 128x128 map (texture + decorations) at the current pose origin.
         Matrix3x2fStack pose = g.pose();
