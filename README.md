@@ -33,6 +33,7 @@ This mod is only for Fabric Servers(or Single-Player) and requires [Fabric API](
   - You must have enough empty maps in the Atlas to copy it, otherwise it won't craft
   - You'll get 2 identical Atlases, each containing half the remaining empty maps
 - You can take maps out like you would take items out of a bundle. To take out the empty maps you can either place the Atlas in a cartography table, or take out all the filled maps then right-click the empty Atlas in your inventory
+  - If you take out the map of the area you're in, the Atlas won't make a new one until you leave that area
 
 ### (Optional) Custom Icons
 

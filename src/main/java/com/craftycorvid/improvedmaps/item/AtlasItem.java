@@ -36,6 +36,7 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.fabricmc.fabric.api.networking.v1.context.PacketContext;
 import com.craftycorvid.improvedmaps.AtlasTooltipData;
 import com.craftycorvid.improvedmaps.ImprovedMapsComponentTypes;
+import com.craftycorvid.improvedmaps.ImprovedMapsLifecycleEvents;
 import com.craftycorvid.improvedmaps.ImprovedMapsUtils;
 import com.craftycorvid.improvedmaps.internal.ICustomBundleContentBuilder;
 import eu.pb4.polymer.core.api.item.PolymerItem;
@@ -167,10 +168,12 @@ public class AtlasItem extends BundleItem implements PolymerItem {
             atlas.set(DataComponents.MAP_ID, null);
             ItemStack itemStack2 = builder.removeOne();
             if (itemStack2 != null) {
+                MapItemSavedData removedState = MapItem.getSavedData(itemStack2, player.level());
                 ItemStack itemStack3 = slot.safeInsert(itemStack2);
                 if (itemStack3.getCount() > 0) {
                     builder.tryInsert(itemStack3);
                 } else {
+                    ImprovedMapsLifecycleEvents.pauseMapCreation(player, atlas, removedState);
                     BundleItem.playRemoveOneSound(player);
                 }
             }
@@ -229,6 +232,8 @@ public class AtlasItem extends BundleItem implements PolymerItem {
             if (slot.allowModification(player)) {
                 ItemStack itemStack = builder.removeOne();
                 if (itemStack != null) {
+                    ImprovedMapsLifecycleEvents.pauseMapCreation(player, atlas,
+                            MapItem.getSavedData(itemStack, player.level()));
                     BundleItem.playRemoveOneSound(player);
                     cursorStackReference.set(itemStack);
                 } else {
